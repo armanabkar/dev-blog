@@ -22,20 +22,25 @@ export function PostPreview({
   slug,
 }: Props) {
   return (
-    <div>
-      <div className="mb-5">
+    <article>
+      <div className="mb-4">
         <CoverImage slug={slug} title={title} src={coverImage} />
       </div>
-      <h3 className="text-3xl mb-3 leading-snug">
-        <Link href={`/posts/${slug}`} className="hover:underline">
+      <h3 className="text-2xl md:text-3xl mb-2 leading-snug font-bold tracking-tight">
+        <Link
+          href={`/posts/${encodeURIComponent(slug)}`}
+          className="hover:text-accent transition-colors"
+        >
           {title}
         </Link>
       </h3>
-      <div className="text-lg mb-4 text-neutral-500 dark:text-slate-500">
+      <div className="text-sm font-medium mb-3 text-muted">
         <DateFormatter dateString={date} />
       </div>
-      <p className="text-lg leading-relaxed mb-4">{excerpt}</p>
+      <p className="text-base leading-relaxed mb-4 text-foreground/85">
+        {excerpt}
+      </p>
       <Avatar name={author.name} picture={author.picture} />
-    </div>
+    </article>
   );
 }

@@ -6,24 +6,27 @@ type Props = {
   title: string;
   src: string;
   slug?: string;
+  priority?: boolean;
 };
 
-const CoverImage = ({ title, src, slug }: Props) => {
+const CoverImage = ({ title, src, slug, priority = false }: Props) => {
   const image = (
     <Image
       src={src}
-      alt={`Cover Image for ${title}`}
-      className={cn("shadow-sm w-full", {
-        "hover:shadow-lg transition-shadow duration-200 rounded": slug,
+      alt={`Titelbild für ${title}`}
+      className={cn("w-full h-auto rounded-lg", {
+        "hover:opacity-95 transition-opacity duration-200": slug,
       })}
       width={1300}
       height={630}
+      priority={priority}
+      sizes="(max-width: 768px) 100vw, 768px"
     />
   );
   return (
     <div className="sm:mx-0">
       {slug ? (
-        <Link href={`/posts/${slug}`} aria-label={title}>
+        <Link href={`/posts/${encodeURIComponent(slug)}`} aria-label={title}>
           {image}
         </Link>
       ) : (

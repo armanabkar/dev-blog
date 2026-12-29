@@ -1,12 +1,12 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPostBySlug } from "@/lib/api";
 import markdownToHtml from "@/lib/markdownToHtml";
-import Container from "@/app/_components/container";
-import Header from "@/app/_components/header";
-import { PostBody } from "@/app/_components/post-body";
-import { PostHeader } from "@/app/_components/post-header";
-import { PostTags } from "@/app/_components/post-tags";
+import Container from "@/components/container";
+import Header from "@/components/header";
+import { PostBody } from "@/components/post-body";
+import { PostHeader } from "@/components/post-header";
+import { PostTags } from "@/components/post-tags";
 
 export default async function Post(props: Params) {
   const params = await props.params;
@@ -31,8 +31,9 @@ export default async function Post(props: Params) {
             author={post.author}
           />
           <PostBody content={content} />
-          <br />
-          <PostTags tags={post.tags} />
+          <div className="mt-10">
+            <PostTags tags={post.tags} />
+          </div>
         </article>
       </Container>
     </main>
@@ -57,9 +58,12 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
 
   return {
     title,
+    description: post.excerpt,
     openGraph: {
       title,
-      images: [post.ogImage.url],
+      description: post.excerpt,
+      type: "article",
+      images: [post.ogImage?.url ?? post.coverImage],
     },
   };
 }
@@ -71,3 +75,5 @@ export async function generateStaticParams() {
     slug: post.slug,
   }));
 }
+
+export const dynamicParams = false;

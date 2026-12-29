@@ -1,7 +1,7 @@
-import Container from "@/app/_components/container";
-import { HeroPost } from "@/app/_components/hero-post";
-import { Intro } from "@/app/_components/intro";
-import { MoreStories } from "@/app/_components/more-stories";
+import Container from "@/components/container";
+import { HeroPost } from "@/components/hero-post";
+import { Intro } from "@/components/intro";
+import { MoreStories } from "@/components/more-stories";
 import { getAllPosts } from "@/lib/api";
 
 export default function Index() {
@@ -15,15 +15,23 @@ export default function Index() {
     <main>
       <Container>
         <Intro />
-        <HeroPost
-          title={heroPost.title}
-          coverImage={heroPost.coverImage}
-          date={heroPost.date}
-          author={heroPost.author}
-          slug={heroPost.slug}
-          excerpt={heroPost.excerpt}
-        />
-        {morePosts.length > 0 && <MoreStories posts={morePosts} />}
+        {heroPost ? (
+          <>
+            <HeroPost
+              title={heroPost.title}
+              coverImage={heroPost.coverImage}
+              date={heroPost.date}
+              author={heroPost.author}
+              slug={heroPost.slug}
+              excerpt={heroPost.excerpt}
+            />
+            {morePosts.length > 0 && <MoreStories posts={morePosts} />}
+          </>
+        ) : (
+          <p className="mb-32 text-lg text-muted">
+            Noch keine Beiträge vorhanden.
+          </p>
+        )}
       </Container>
     </main>
   );

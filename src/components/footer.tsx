@@ -1,18 +1,18 @@
-import Container from "@/app/_components/container";
+import Container from "@/components/container";
 import { GITHUB_REPOSITORY } from "@/lib/constants";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-neutral-50 border-t border-neutral-200 dark:bg-slate-800">
+    <footer className="bg-surface border-t border-border">
       <Container>
-        <div className="py-20 flex flex-col lg:flex-row items-center">
+        <div className="py-16 md:py-20 flex flex-col lg:flex-row items-center">
           <div className="lg:w-1/2 lg:pr-4 text-center lg:text-left mb-10 lg:mb-0">
-            <h3 className="text-4xl lg:text-[2.5rem] font-bold tracking-tighter leading-tight">
+            <h3 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight">
               Notizen für Webentwickler.
             </h3>
-            <p className="mt-2 text-sm text-neutral-500 dark:text-slate-400">
+            <p className="mt-3 text-sm text-muted">
               © {year} Arman. Alle Rechte vorbehalten.
             </p>
           </div>
@@ -21,7 +21,8 @@ export function Footer() {
             <a
               href={GITHUB_REPOSITORY}
               target="_blank"
-              className="mx-3 bg-black hover:bg-white hover:text-black border border-black text-white font-bold py-3 px-12 lg:px-8 duration-200 transition-colors mb-6 lg:mb-0 rounded"
+              rel="noopener noreferrer"
+              className="bg-accent text-on-accent hover:bg-accent-hover border border-accent font-semibold text-sm md:text-base py-3 px-8 duration-200 transition-colors rounded-lg"
             >
               Auf GitHub ansehen
             </a>

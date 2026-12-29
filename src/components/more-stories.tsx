@@ -1,4 +1,4 @@
-import { Post } from "@/interfaces/post";
+import type { Post } from "@/interfaces/post";
 import { PostPreview } from "./post-preview";
 
 type Props = {
@@ -9,10 +9,12 @@ type Props = {
 export function MoreStories({ posts, title = "Weitere Beiträge" }: Props) {
   return (
     <section>
-      <h2 className="mb-8 text-4xl md:text-6xl font-bold tracking-tighter leading-tight text-neutral-500 dark:text-slate-500">
-        {title.replace(/^\w/, (c) => c.toUpperCase())}
-      </h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-16 lg:gap-x-32 gap-y-20 md:gap-y-32 mb-32">
+      {title && (
+        <h2 className="mb-10 text-2xl md:text-4xl font-bold tracking-tight leading-tight text-muted">
+          {title.replace(/^\w/, (c) => c.toUpperCase())}
+        </h2>
+      )}
+      <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-16 lg:gap-x-24 gap-y-16 md:gap-y-24 mb-28">
         {posts.map((post) => (
           <PostPreview
             key={post.slug}

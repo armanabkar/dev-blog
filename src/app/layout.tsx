@@ -1,9 +1,8 @@
-import Footer from "@/app/_components/footer";
-import { SITE_TITLE, HOME_OG_IMAGE_URL } from "@/lib/constants";
+import Footer from "@/components/footer";
+import { SITE_TITLE, SITE_URL, HOME_OG_IMAGE_URL } from "@/lib/constants";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import cn from "classnames";
-import { ThemeSwitcher } from "./_components/theme-switcher";
 import "./prism.css";
 import "./globals.css";
 
@@ -13,6 +12,7 @@ const inter = Inter({ subsets: ["latin"] });
 // This project is currently set to "noindex, nofollow" to prevent search engines from indexing it.
 // See README.md for details on how to re-enable indexing before going live.
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: `${SITE_TITLE} | Notizen für Webentwickler`,
   description: `Notizen & Ideen aus der Welt der Webentwicklung.`,
   openGraph: {
@@ -30,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="de">
       <head>
         <link
           rel="apple-touch-icon"
@@ -62,13 +62,9 @@ export default function RootLayout({
           content="/favicon/browserconfig.xml"
         />
         <meta name="theme-color" content="#000" />
-        <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
       </head>
-      <body
-        className={cn(inter.className, "dark:bg-slate-900 dark:text-slate-400")}
-      >
-        <ThemeSwitcher />
-        <div className="min-h-screen">{children}</div>
+      <body className={cn(inter.className, "min-h-screen flex flex-col")}>
+        <div className="flex-1">{children}</div>
         <Footer />
       </body>
     </html>

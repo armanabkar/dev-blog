@@ -1,6 +1,6 @@
 {
   "name": "dev-blog",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Ein statisch generierter Blog mit Next.js, TypeScript und Markdown.",
   "license": "MIT",
   "private": true,
@@ -12,31 +12,32 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "^4.1.17",
+    "@tailwindcss/postcss": "^4.3.5",
     "classnames": "^2.5.1",
-    "date-fns": "^4.1.0",
     "gray-matter": "^4.0.3",
-    "next": "16.0.4",
+    "next": "16.5.3",
     "prismjs": "^1.30.0",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
-    "rehype-prism-plus": "^2.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rehype-prism-plus": "^2.0.2",
     "rehype-stringify": "^10.0.1",
     "remark": "^15.0.1",
     "remark-gfm": "^4.0.1",
-    "remark-html": "^16.0.1",
     "remark-rehype": "^11.1.2"
   },
   "devDependencies": {
-    "@types/node": "^24.10.1",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
-    "autoprefixer": "^10.4.22",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^4.1.17",
-    "typescript": "^5.9.3"
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }
